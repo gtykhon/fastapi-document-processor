@@ -1,0 +1,55 @@
+FASTAPI DOCUMENT PROCESSOR - QUICKSTART
+========================================
+
+Project Location:
+  /sessions/nice-quirky-mccarthy/mnt/automation engine/repos/fastapi-document-processor/
+
+Project Structure:
+  ├── README.md                 # Full documentation with architecture diagrams
+  ├── app.py                    # FastAPI application (4 endpoints + health check)
+  ├── models.py                 # Pydantic models (JobStatus, ExtractionResult, etc.)
+  ├── processor.py              # Document processing pipeline (text + OCR paths)
+  ├── hasher.py                 # Content hash & idempotency fingerprinting
+  ├── storage.py                # In-memory job storage
+  ├── mock_recognizer.py        # Mock Azure Form Recognizer for testing
+  ├── requirements.txt          # Dependencies
+  ├── .gitignore                # Git ignore patterns
+  └── tests/
+      ├── test_app.py           # API endpoint tests
+      └── test_hasher.py        # Idempotency tests
+
+Key Features Implemented:
+  ✓ Async document processing with BackgroundTasks
+  ✓ Content-hash based idempotency (SHA-256 fingerprinting)
+  ✓ Dual-path architecture (text extraction + OCR)
+  ✓ Real-time status updates via Server-Sent Events
+  ✓ Production-grade error handling and logging
+  ✓ Comprehensive test suite (both unit and integration)
+  ✓ Type hints throughout (Pydantic v2)
+  ✓ Mock Azure Form Recognizer for development
+
+API Endpoints:
+  POST   /documents/              Upload document, returns job_id
+  GET    /documents/{job_id}      Check processing status
+  GET    /documents/{job_id}/result         Get extraction results
+  GET    /documents/{job_id}/subscribe      Real-time updates (SSE)
+  GET    /health                  Health check
+
+To Run:
+  1. pip install -r requirements.txt
+  2. uvicorn app:app --reload --host 0.0.0.0 --port 8000
+  3. API docs at http://localhost:8000/docs
+
+To Test:
+  pytest tests/ -v
+
+Documentation:
+  - README.md: Full engineering write-up with architecture patterns
+  - Code comments: Inline documentation of key decisions
+  - Docstrings: Complete function documentation
+
+Production Notes:
+  - This is a sanitized demo of a production system
+  - Replace storage.py JobStorage with Redis/PostgreSQL for production
+  - Azure Form Recognizer client would use real Azure SDK
+  - Add authentication, rate limiting, and monitoring for production
